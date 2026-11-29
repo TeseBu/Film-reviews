@@ -1,14 +1,9 @@
-/* ==========================================================================
-   Film reviews: editorial, minimalist stylesheet
-   ========================================================================== */
-
-/* ---------- Design tokens ---------- */
 :root {
-  --color-background: #f6f1e4;   /* warm ivory */
+  --color-background: #f6f1e4;   /* ivory */
   --color-text: #232323;         /* charcoal */
-  --color-muted: #8a857b;        /* subtle grey for metadata */
+  --color-muted: #8a857b;        /* grey */
   --color-border: #2b2b2b;       /* thin dark rules */
-  --color-accent: #b8975a;       /* muted gold */
+  --color-accent: #b8975a;       /* gold */
 
   --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --font-sans: "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
