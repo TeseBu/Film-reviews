@@ -1,0 +1,234 @@
+/* ==========================================================================
+   Film reviews: editorial, minimalist stylesheet
+   ========================================================================== */
+
+/* ---------- Design tokens ---------- */
+:root {
+  --color-background: #f6f1e4;   /* warm ivory */
+  --color-text: #232323;         /* charcoal */
+  --color-muted: #8a857b;        /* subtle grey for metadata */
+  --color-border: #2b2b2b;       /* thin dark rules */
+  --color-accent: #b8975a;       /* muted gold */
+
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-sans: "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+
+  --measure: 40rem;              /* comfortable reading width */
+  --measure-wide: 56rem;         /* gallery width */
+  --space-section: 3.5rem;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- Layout container ---------- */
+.container {
+  width: 100%;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.container--wide {
+  max-width: var(--measure-wide);
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  padding: 5rem 0 2.5rem;
+}
+
+.page-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.75rem, 7vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.post-meta {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--color-muted);
+}
+
+.post-meta__divider {
+  margin: 0 0.6rem;
+}
+
+/* ---------- Review sections ---------- */
+.review-section {
+  padding: 2.5rem 0 var(--space-section);
+  border-top: 1px solid var(--color-border);
+}
+
+.review-section:first-child {
+  border-top: none;
+  padding-top: 1rem;
+}
+
+.section-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3.5vw, 1.875rem);
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 1.25rem;
+}
+
+.section-text {
+  max-width: 65ch;
+  color: #3a3a3a;
+}
+
+/* ---------- Rating ---------- */
+.rating {
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: 0.3em;
+  color: var(--color-accent);
+  user-select: none;
+}
+
+/* ---------- Recommendations ---------- */
+.recommendations {
+  padding: 2.5rem 0 5rem;
+  border-top: 1px solid var(--color-border);
+  margin-top: 1rem;
+}
+
+.poster-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.poster {
+  display: block;
+  border: 1px solid var(--color-border);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.poster__image {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.poster:hover,
+.poster:focus-visible {
+  opacity: 0.85;
+  transform: translateY(-4px);
+}
+
+.poster:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding: 1.5rem 0 2.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.site-footer__text {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+  .site-header {
+    padding-top: 3.5rem;
+  }
+
+  .poster-grid {
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .poster-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 480px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .container {
+    padding: 0 1.25rem;
+  }
+
+  .site-header {
+    padding: 2.5rem 0 1.5rem;
+  }
+
+  .review-section {
+    padding-bottom: 2.5rem;
+  }
+
+  .rating {
+    font-size: 1.625rem;
+  }
+
+  .poster-grid {
+    gap: 1rem;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .poster {
+    transition: none;
+  }
+
+  .poster:hover,
+  .poster:focus-visible {
+    transform: none;
+  }
+}
